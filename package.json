@@ -23,6 +23,7 @@
 		"@influxdata/influxdb-client-apis": "^1.35.0"
 	},
 	"devDependencies": {
+		"@companion-module/host": "^1.2.1",
 		"@companion-module/tools": "^3.2.2",
 		"eslint": "^10.17.0",
 		"prettier": "^3.10.3",
