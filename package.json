@@ -23,11 +23,11 @@
 		"@influxdata/influxdb-client-apis": "^1.35.0"
 	},
 	"devDependencies": {
-		"@companion-module/tools": "^3.2.0",
-		"eslint": "^10.13.0",
-		"prettier": "^3.9.10",
-		"vite": "^8.3.7",
-		"vitest": "^5.0.5"
+		"@companion-module/tools": "^3.2.2",
+		"eslint": "^10.17.0",
+		"prettier": "^3.10.3",
+		"vite": "^8.4.4",
+		"vitest": "^5.1.2"
 	},
 	"prettier": "@companion-module/tools/.prettierrc.json",
 	"packageManager": "yarn@4.18.1"
