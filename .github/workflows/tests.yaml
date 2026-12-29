@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      influxdb:
+        image: influxdb:2.8
+        ports:
+          - 8086:8086
+        env:
+          # Only used by this throwaway database
+          DOCKER_INFLUXDB_INIT_MODE: setup
+          DOCKER_INFLUXDB_INIT_USERNAME: test
+          DOCKER_INFLUXDB_INIT_PASSWORD: test-password
+          DOCKER_INFLUXDB_INIT_ORG: test-org
+          DOCKER_INFLUXDB_INIT_BUCKET: test-bucket
+          DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: test-token
+        options: >-
+          --health-cmd "influx ping"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      INFLUX_TEST_URL: http://localhost:8086
+      INFLUX_TEST_TOKEN: test-token
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.x
+      - run: corepack enable
+      - name: Install dependencies
+        run: yarn install --immutable
+      - name: Lint
+        run: yarn lint
+      - name: Test the source
+        run: yarn test
+      - name: Package
+        run: yarn package
+      # The package is what Companion runs, and bundling can break things the source doesn't show
+      - name: Test the package
+        run: yarn test companion
+        env:
+          MODULE_ENTRY: pkg/influxdb-apiv2/main.js
